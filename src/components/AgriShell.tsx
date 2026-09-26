@@ -1,6 +1,6 @@
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { Bell, CalendarDays, ChevronDown, CircleHelp, ClipboardList, CloudSun, Command, Leaf, LayoutDashboard, Menu, ScanLine, ShieldCheck, Sprout, UserRound, X } from "lucide-react";
-import { useState } from "react";
+import { Bell, CalendarDays, ChevronDown, ClipboardList, CloudSun, Leaf, LayoutDashboard, Menu, ScanLine, ShieldCheck, Sprout, UserRound, X } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -68,12 +68,12 @@ export function AgriShell() {
   );
 }
 
-export function LandingShell({ children }: { children: React.ReactNode }) {
+export function LandingShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   return <div className="min-h-screen bg-background text-foreground">
     <header className="relative z-20 mx-auto flex h-[76px] max-w-[1320px] items-center justify-between px-5 sm:px-9">
       <Link to="/" className="flex items-center gap-2.5"><span className="grid size-10 place-items-center rounded-xl bg-primary text-primary-foreground"><Leaf className="size-5" /></span><span className="font-display text-sm font-extrabold">AgriVision <span className="text-primary">AI</span></span></Link>
-      <nav className="hidden items-center gap-8 text-[13px] font-medium text-muted-foreground md:flex"><Link to="/#why" className="hover:text-foreground">Why AgriVision</Link><Link to="/#process" className="hover:text-foreground">How it works</Link><Link to="/dashboard" className="hover:text-foreground">Dashboard</Link></nav>
+      <nav className="hidden items-center gap-8 text-[13px] font-medium text-muted-foreground md:flex"><Link to="/" hash="why" className="hover:text-foreground">Why AgriVision</Link><Link to="/" hash="process" className="hover:text-foreground">How it works</Link><Link to="/dashboard" className="hover:text-foreground">Dashboard</Link></nav>
       <div className="hidden items-center gap-3 sm:flex"><Button asChild variant="ghost" size="sm"><Link to="/dashboard">Explore dashboard</Link></Button><Button asChild size="sm"><Link to="/scan"><ScanLine className="size-4" />Start a scan</Link></Button></div>
       <Button variant="ghost" size="icon" aria-label="Open navigation" className="sm:hidden" onClick={() => setMenuOpen((current) => !current)}>{menuOpen ? <X /> : <Menu />}</Button>
       {menuOpen && <div className="absolute inset-x-4 top-[68px] grid gap-1 rounded-lg border border-border bg-card p-3 shadow-lg sm:hidden"><Link to="/dashboard" onClick={() => setMenuOpen(false)} className="rounded-md p-3 text-sm">Explore dashboard</Link><Link to="/scan" onClick={() => setMenuOpen(false)} className="rounded-md bg-primary p-3 text-sm font-semibold text-primary-foreground">Start a crop scan</Link></div>}
@@ -81,5 +81,3 @@ export function LandingShell({ children }: { children: React.ReactNode }) {
     {children}
   </div>;
 }
-
-export function BrandMark() { return <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground"><Leaf className="size-[18px]" /></span>; }

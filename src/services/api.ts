@@ -1,7 +1,7 @@
 import type { DashboardData, DetectionResult, EnvironmentalData, Recommendation, ScanHistoryItem, UserProfile } from "@/types/agri";
 import * as demo from "@/services/mockApi";
 
-const baseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, "");
+const baseUrl = import.meta.env["VITE_API_BASE_URL"]?.replace(/\/$/, "");
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   if (!baseUrl) throw new Error("API base URL is not configured");
