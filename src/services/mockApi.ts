@@ -54,8 +54,10 @@ function writeScans(scans: ScanHistoryItem[]) {
 export async function analyzeCropImage(file: File): Promise<ApiResponse<DetectionResult>> {
   await new Promise((resolve) => window.setTimeout(resolve, 1500));
   const crop = /potato/i.test(file.name) ? "Potato" : /chilli|chili/i.test(file.name) ? "Chilli" : /rice/i.test(file.name) ? "Rice" : "Tomato";
+  const example = sampleScans[0];
+  if (!example) throw new Error("Demo analysis is unavailable");
   const scan: DetectionResult = {
-    ...sampleScans[0]!,
+    ...example,
     id: `scan-${Date.now()}`,
     crop,
     imageUrl: URL.createObjectURL(file),
@@ -85,7 +87,7 @@ export async function getEnvironmentalData(): Promise<ApiResponse<EnvironmentalD
 export async function getRecommendations(): Promise<ApiResponse<Recommendation[]>> { return { data: mockRecommendations, demo: true }; }
 export async function getProfile(): Promise<UserProfile> {
   if (typeof window === "undefined") return demoProfile;
-  try { return JSON.parse(window.localStorage.getItem(profileKey) ?? "null") as UserProfile ?? demoProfile; } catch { return demoProfile; }
+  try { const profile = window.localStorage.getItem(profileKey); return profile ? JSON.parse(profile) as UserProfile : demoProfile; } catch { return demoProfile; }
 }
 export async function saveProfile(profile: UserProfile): Promise<UserProfile> {
   if (typeof window !== "undefined") window.localStorage.setItem(profileKey, JSON.stringify(profile));
